@@ -18,6 +18,7 @@ export default function PortfolioPage() {
           <Link href="#eda" className="hover:text-highlight/[80%] transition-basic">EDA</Link>
           <Link href="#hypotest" className="hover:text-highlight/[80%] transition-basic">Hypotheses Testing</Link>
           <Link href="#discussion" className="hover:text-highlight/[80%] transition-basic">Results & Discussion</Link>
+          <Link href="#AboutUs" className="hover:text-highlight/[80%] transition-basic">About Us</Link>
         </div>
         <span className="text-xs">Bugaoan, Buizon, Calinawan, Magpantay</span>
       </div>
@@ -520,7 +521,7 @@ export default function PortfolioPage() {
           We are <strong>Group Cornetto</strong>, a team of Computer Science students at the University of the Philippines Diliman collaborating on our CS 132 project, <em>Saan Aabot 20 PHP Mo? Regional CPI Analysis from 2018 to 1st Quarter 2026</em>, aligned with UN SDG 8: Decent Work and Economic Growth.
         </p>
 
-        <div className="bg-gray-50 p-5 rounded-lg border border-gray-200">
+        <div className="bg-gray-50 p-5 rounded-lg border border-gray-200" id="AboutUs">
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Team Members</h3>
           <ul className="list-disc pl-6 text-gray-700 space-y-1">
             <li>Bugaoan</li>
