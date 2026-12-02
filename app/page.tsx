@@ -331,7 +331,7 @@ export default function PortfolioPage() {
 
             <div className="w-full relative h-[600px]">
             <Image
-              src="/cs132-final-project/nutshell.png" 
+              src="/cs132-final-project/nutshell-plot-updated.png" 
               alt="Line chart showing monthly inflation velocity across regions" 
               fill
               objectFit="contain"
