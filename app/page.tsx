@@ -510,6 +510,27 @@ export default function PortfolioPage() {
         </h2>
         <p>Discussion of results! To be done for final submission. Based off of the EDA and hypotheses testing.</p>
       </section>
+
+      {/* About Us Section */}
+      <section className="mb-12">
+        <h2 className="text-2xl font-semibold mb-4 border-b-2 border-gray-200 pb-2">
+          About Us
+        </h2>
+        <p className="mb-4 text-gray-700">
+          We are <strong>Group Cornetto</strong>, a team of Computer Science students at the University of the Philippines Diliman collaborating on our CS 132 project, <em>Saan Aabot 20 PHP Mo? Regional CPI Analysis from 2018 to 1st Quarter 2026</em>, aligned with UN SDG 8: Decent Work and Economic Growth.
+        </p>
+
+        <div className="bg-gray-50 p-5 rounded-lg border border-gray-200">
+          <h3 className="text-lg font-semibold text-gray-900 mb-3">Team Members</h3>
+          <ul className="list-disc pl-6 text-gray-700 space-y-1">
+            <li>Bugaoan</li>
+            <li>Buizon</li>
+            <li>Calinawan</li>
+            <li>Magpantay</li>
+          </ul>
+        </div>
+      </section>
+
     </main>
   );
 }
