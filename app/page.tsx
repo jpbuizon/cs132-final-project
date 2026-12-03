@@ -467,7 +467,7 @@ export default function PortfolioPage() {
 
           {/* Hypothesis 2 */}
           <div className="bg-yellow/[5%] p-5 rounded-xl border border-yellow flex flex-col">
-            <h3 className="text-lg font-bold  mb-3 text-yellow">Hypothesis 3: Commodity Differences</h3>
+            <h3 className="text-lg font-bold  mb-3 text-yellow">Hypothesis 2: Commodity Differences</h3>
             <div className="text-sm  space-y-2 mb-4">
               <p><strong>H₀:</strong> There is no difference in commodity group CPI rates of change across Philippine Regions.</p>
               <p><strong>H₁:</strong> There are significant differences in commodity group CPI rates of change across Philippine Regions.</p>
@@ -504,7 +504,7 @@ export default function PortfolioPage() {
 
           {/* Hypothesis 3 */}
           <div className="bg-orange/[5%] p-5 rounded-lg border border-orange flex flex-col">
-            <h3 className="text-lg font-bold  mb-3 text-orange">Hypothesis 4: Seasonality</h3>
+            <h3 className="text-lg font-bold  mb-3 text-orange">Hypothesis 3: Seasonality</h3>
             <div className="text-sm  space-y-2 mb-4">
               <p><strong>H₀:</strong> There are no recurring seasonal patterns in commodity group CPI prices across Philippine Regions.</p>
               <p><strong>H₁:</strong> There are recurring seasonal patterns in commodity group CPI prices across Philippine Regions.</p>
