@@ -1,10 +1,10 @@
-import { IceCream } from "lucide-react"
+import { ArrowRight, CalendarClock, IceCream, Sheet, Table2Icon, TableIcon, Triangle } from "lucide-react"
 import Link from "next/link";
 import Image from "next/image";
 
 export default function PortfolioPage() {
   return (
-    <main className="font-sans leading-relaxed dark:text-white text-gray-900">
+    <main className="font-sans leading-relaxed text-white">
       {/* Navbar */}
       <div className="relative flex flex-row sticky top-0 w-full h-[64px] gap-2 px-4 md:px-12 z-[100] items-center bg-black/[25%] backdrop-blur-lg border border-solid border-x-0 border-t-0 border-b-[1px] shadow-sm border-border justify-between">
         <div className="flex flex-row gap-2 items-center">
@@ -78,23 +78,23 @@ export default function PortfolioPage() {
                 src="/cs132-final-project/cornetto.jpg"
                 fill objectFit="cover" />
             </div>
-            <p className="text-sm text-foreground/[50%] flex flex-row items-center gap-1">Image from
+            <div className="text-sm text-foreground/[50%] flex flex-row items-center gap-1">Image from
               <Link className="text-highlight group flex flex-col w-fit mt-1" href="https://www.selectaphilippines.com/our-brands/cornetto.html" target="_blank">
                 Selecta's Website
                 <div className="h-[1px] w-0 transition-basic group-hover:w-full bg-highlight/[80%]" />
               </Link>
-            </p>
+            </div>
 
           </div>
           <div className="flex flex-col gap-2">
-            <h3 className="text-xl font-medium">Background</h3>
-            <p className="mb-4 dark:text-gray-300 ">
-              Every year, the cost of commodities in the Philippines seems to get higher and higher. The "Cornetto" ice cream which was once well-known for its tagline of "Saan aabot ang 20 pesos mo? (How much can your 20 pesos buy?)" is now currently (as of December 2026) 30 pesos or more depending on where it is being sold. This increase in prices comes naturally due to inflation, but due to the separation of the Philippine regions it may not happen at the same time across different regions.
+            <h3 className="text-xl font-bold">Background</h3>
+            <p className="mb-4 ">
+              Every year, the cost of commodities in the Philippines seems to get higher and higher. The "Cornetto" ice cream which was once well-known for its tagline of "Saan aabot ang 20 pesos mo? (How much can your 20 pesos buy?)" is now currently (as of December 2026) 30 pesos or more depending on where it is being sold. This increase in prices comes naturally due to inflation, but due to the geographic separation (i.e. physical distance) of the Philippine regions it may not happen at the same time across different regions.
             </p>
-            <p className="mb-4 dark:text-gray-300 ">
+            <p className="mb-4 ">
               The Consumer Price Index (CPI) serves as a helpful measure of the average retail prices of different commodities purchased by Filipino households. It serves as an indicator of how much prices of goods and services have increased or decreased based on a reference period. This reference period is known as the base year which in the case of this project is 2018.
             </p>
-            <p className="mb-4 dark:text-gray-300 ">
+            <p className="mb-4 ">
               This project aims to explore the CPI data obtained from the Philippine Statistics Authority (PSA) and determine if a statistially significant difference exists geographically and/or temporally for CPI percent change (i.e. inflation) across different Philippine regions.
             </p>
 
@@ -104,8 +104,8 @@ export default function PortfolioPage() {
 
 
 
-        <h3 className="text-xl font-medium mt-6 mb-2">Research Questions</h3>
-        <p className="mb-4 dark:text-gray-300 ">
+        <h3 className="text-xl font-bold mt-6 mb-2">Research Questions</h3>
+        <p className="mb-4 ">
           The following are the questions that we aim to answer through our exploration of the Philippine Statistics Authority (PSA) data:
         </p>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
@@ -115,8 +115,8 @@ export default function PortfolioPage() {
           <div className="bg-highlight/[2%] p-6 rounded-xl border border-highlight flex flex-col gap-2 pt-4 items-center h-full"><span className="text-highlight">RQ 4</span>Which time periods have significantly different CPI percent change (e.g. highest and lowest)?</div>
         </div>
 
-        <h3 className="text-xl font-medium mt-6 mb-2">Research Objectives</h3>
-        <p className="mb-3 dark:text-gray-300 ">
+        <h3 className="text-xl font-bold mt-12 mb-2">Research Objectives</h3>
+        <p className="mb-3 ">
           To address these questions, this study will analyze historical monthly CPI data extracted from national statistical repositories using statistical analysis and exploratory data modeling. The core objectives are:
         </p>
 
@@ -128,8 +128,8 @@ export default function PortfolioPage() {
           <div className="bg-highlight/[2%] p-6 rounded-xl border border-highlight flex flex-col gap-2 pt-4 items-center h-full"><span className="text-highlight">RO 4</span>Pinpoint the specific time periods corresponding to the fastest and slowest CPI percent change.</div>
         </div>
 
-        <h3 className="text-xl font-medium mt-6 mb-2">Hypotheses</h3>
-        <p className="mb-3 dark:text-gray-300 ">
+        <h3 className="text-xl font-bold mt-12 mb-2">Hypotheses</h3>
+        <p className="mb-3 ">
           Given the research questions and objectives above, the following are the null and althernative hypotheses we will be using for each question/objetive:
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -168,37 +168,26 @@ export default function PortfolioPage() {
           Data Collection Process
         </h2>
 
-        {/* USE LATER
-        <div className="bg-gray-50 p-4 rounded-md border border-gray-200 mb-6">
-          <p className="text-sm text-gray-600 mb-2">
-            <em>Optional external documentation link:</em>
-          </p>
-          <a
-            href="TEST MUNA"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-blue-600 hover:underline font-medium"
-          >
-            📄 View Full Data Collection Google Doc
-          </a>
-        </div>
-        */}
-
-        <h3 className="text-xl font-medium mt-4 mb-2">Dataset Description & Scope</h3>
-        <ul className="list-disc pl-6 mb-4 dark:text-gray-300  space-y-1">
-          <li><strong>Source:</strong> OpenStat — Philippine Statistics Authority (PSA)</li>
+        <h3 className="text-xl font-bold mt-4 mb-2">Dataset Description</h3>
+        <ul className="list-disc pl-6 mb-4  space-y-2">
+          <li><strong>Source:</strong> OpenStat — Philippine Statistics Authority (PSA): <br />
+            <Link className="text-highlight flex flex-col mt-1 w-fit group" href="https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI__CPI__2018NEW/0012M4ACP22.px/?rxid=a6eb961d-8f12-4e20-bc79-2e2e7f502126" target="_blank">Consumer Price Index for All Income Households by Commodity Group
+              <div className="h-[1px] w-0 transition-basic group-hover:w-full bg-highlight/[80%]" />
+            </Link></li>
           <li><strong>Temporal Scope:</strong> January 2018 to 1st Quarter 2026</li>
-          <li><strong>Baseline Year:</strong> 2018 = 100</li>
-          <li><strong>Collection Method:</strong> Public database extraction</li>
+          <li><strong>Base Year:</strong> 2018 = 100</li>
+          <li><strong>Shape:</strong> 29,120 rows x 5 columns</li>
+          <li><strong>Commodity Types:</strong> 13</li>
+          <li><strong>Regions:</strong> 18</li>
         </ul>
 
-        <h3 className="text-xl font-medium mt-4 mb-2">PSA Collection Methodology & Sampling</h3>
-        <ul className="list-disc pl-6 mb-4 dark:text-gray-300  space-y-2">
+        <h3 className="text-xl font-bold mt-4 mb-2">PSA Collection Methodology & Sampling</h3>
+        <ul className="list-disc pl-6 mb-4 space-y-2">
           <li>
-            <strong>Market Basket Selection:</strong> The PSA tracks a specific "market basket" of goods and services that are regularly consumed by average households and consistently available in the target area.
+            <strong>Market Basket Selection:</strong> PSA tracks a specific "market basket" of goods and services that are regularly consumed by average households and consistently available in the target area.
           </li>
           <li>
-            <strong>Price Collectors:</strong> Philippine Statistics Authority (PSA) field personnel gather prices directly from sample retail outlets using an Android-based Computer-Assisted Personal Interviewing (CAPI) app.
+            <strong>Price Collectors:</strong> Field personnel gather prices directly from sample retail outlets using an Android-based Computer-Assisted Personal Interviewing (CAPI) app.
           </li>
           <li>
             <strong>Collection Timing (NCR):</strong> To maintain a reasonable degree of consistency, data gathering targets the time of day when most household marketing is done, usually before 10:00 AM.
@@ -211,16 +200,73 @@ export default function PortfolioPage() {
           </li>
         </ul>
 
-        <h3 className="text-xl font-medium mt-4 mb-2">Preprocessing & Data Structure</h3>
-        <p className="mb-4 dark:text-gray-300 ">
-          The extracted dataset contains multi-index time-series rows organized by geographic location (National, NCR, and Areas Outside NCR / individual administrative regions) and commodity breakdown (All-Items, Food and Non-Alcoholic Beverages, Cereals, etc.) across monthly intervals. To preprocess the data, the dataset was transformed from a wide dataset to a long dataset by creating a new column for Date and having each individual CPI value mapped to the unique 3-tuple (Geolocation, Commodity Description, Date). A derived feature (Inflation_Velocity_Pct) was calculated as the CPI percent change using the pct_change pandas function.
+        <h3 className="text-xl font-bold mt-4 mb-2">Data Structure</h3>
+        <p className="mb-4 ">
+          The extracted dataset contains multi-index time-series rows organized by geographic location (e.g. National, per region, Areas Outside NCR) and commodity breakdown (e.g. All Items, Food and Non-Alcoholic Beverages, Financial Services, etc.) across monthly intervals.
         </p>
 
-        <p className="mb-4 dark:text-gray-300 ">
-          The full dataset extracted from PSA OpenStat is structured in the linked <a target="_blank" className="hover:underline text-blue-600" href="https://docs.google.com/spreadsheets/d/1y2uXdRVz_6OgY_Tpw0D_Xo4CNo-W4QW6uuOzUe6kRF8/edit?usp=sharing">Google Sheet</a>.
+        <h3 className="text-xl font-bold mt-4 mb-2">Pre-Processing</h3>
+
+        <div className="flex flex-row flex-wrap items-center w-full justify-center gap-8 my-8 max-w-3xl mx-auto">
+          <div className="flex flex-col items-center">
+            <Image src="/cs132-final-project/psa.png" width={40} height={40} alt='' objectFit="contain" />
+            <span>Original Dataset</span>
+          </div>
+          <div className="flex flex-col items-center gap-1">
+            <ArrowRight />
+            <span className="text-xs">Download</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <Sheet size={32} />
+            <span>Raw Dataset</span>
+          </div>
+
+
+          <div className="flex flex-col items-center gap-1">
+            <ArrowRight />
+            <span className="text-xs">Clean</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <TableIcon size={32} />
+            <span>Wide Dataset</span>
+          </div>
+
+          <div className="flex flex-col items-center gap-1">
+            <ArrowRight />
+            <span className="text-xs">Separate by date</span>
+          </div>
+
+          <div className="flex flex-col items-center">
+            <Table2Icon size={32} />
+            <span>Long Dataset</span>
+          </div>
+
+          <div className="flex flex-col items-center gap-1">
+            <ArrowRight />
+            <span className="text-xs">CPI pct_change</span>
+          </div>
+
+
+          <div className="flex flex-col items-center">
+            <Triangle size={32} />
+            <span>Dataset with Velocity</span>
+          </div>
+
+
+
+        </div>
+        <p className="mb-4 ">
+          To preprocess the data, column names were cleaned ("."s were removed) and the dataset was transformed from a wide dataset to a long dataset by creating a new column for Date and having each individual CPI value mapped to the unique 3-tuple (Geolocation, Commodity Description, Date). A derived feature (<i className="text-orange">Inflation_Velocity_Pct</i>) was calculated as the CPI percent change using the <i className="text-orange">pct_change</i> pandas function.
         </p>
 
-        <iframe className="w-full h-[50vh]" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRqfwWoGccUkJqrafQJR9hxblTia0VoJ-_6lzZ5nAGk4ejiMHgnFy7Pqnc9wpBLuAJGHyrCw1Xh8leN/pubhtml?widget=true&amp;headers=false"></iframe>
+
+        <div className="mb-4 flex flex-row gap-1 items-center">
+          The full dataset extracted from PSA OpenStat is structured in the linked <Link target="_blank" className="group text-highlight flex flex-col mt-1 w-fit gap-0" href="https://docs.google.com/spreadsheets/d/1y2uXdRVz_6OgY_Tpw0D_Xo4CNo-W4QW6uuOzUe6kRF8/edit?usp=sharing">Google Sheet
+            <div className="h-[1px] w-0 transition-basic group-hover:w-full bg-highlight/[80%]" />
+          </Link>.
+        </div>
+
+        <iframe className="w-full h-[70vh]" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRqfwWoGccUkJqrafQJR9hxblTia0VoJ-_6lzZ5nAGk4ejiMHgnFy7Pqnc9wpBLuAJGHyrCw1Xh8leN/pubhtml?widget=true&amp;headers=false"></iframe>
 
       </section>
 
@@ -232,11 +278,11 @@ export default function PortfolioPage() {
           Exploratory Data Analysis
         </h2>
 
-        <p>In this section, data visualizations were created for each research question using the preprocessed dataset. These visualizations helped in our explanation of our results in the Hypotheses Testing section.</p>
+        <p className="mb-3">In this section, data visualizations were created for each research question using the preprocessed dataset. These visualizations helped in our explanation of our results in the Hypotheses Testing section.</p>
 
         {/* Research Question 1 */}
         <div className="mb-10">
-          <h3 className="text-xl font-medium mb-4 ">
+          <h3 className="text-xl font-bold mb-4 ">
             RQ1: Which Philippine regions have the highest and lowest rates of change in CPI?
           </h3>
           <div className="flex flex-row w-full gap-6">
@@ -279,7 +325,7 @@ export default function PortfolioPage() {
 
         {/* Research Question 2 */}
         <div className="mb-10 mt-10">
-          <h3 className="text-xl font-medium mb-4 ">
+          <h3 className="text-xl font-bold mb-4 ">
             RQ2: Which specific commodities have significantly differing CPI rates of change across Philippine regions?
           </h3>
           <div className="max-w-[800px]">
@@ -306,7 +352,7 @@ export default function PortfolioPage() {
 
         {/* Research Question 3 */}
         <div className="mb-10 mt-10">
-          <h3 className="text-xl font-medium mb-4 ">
+          <h3 className="text-xl font-bold mb-4 ">
             RQ3: Are there recurring seasonal patterns of prices of particular commodity groups?
           </h3>
 
@@ -353,7 +399,7 @@ export default function PortfolioPage() {
 
         {/* Research Question 4 */}
         <div className="mb-10 mt-10">
-          <h3 className="text-xl font-medium mb-4 ">
+          <h3 className="text-xl font-bold mb-4 ">
             RQ4: Which time periods have the lowest and highest rates of change in CPI?
           </h3>
 
@@ -382,7 +428,7 @@ export default function PortfolioPage() {
 
         {/* Nutshell Plot */}
         <div className="mb-12">
-          <h3 className="text-xl font-medium mb-4 ">
+          <h3 className="text-xl font-bold mb-4 ">
             Nutshell Plot: Overall Distribution of Inflation Velocity
           </h3>
 
@@ -583,7 +629,7 @@ export default function PortfolioPage() {
         </p>
 
         <div className="bg-gray-50 p-5 rounded-lg border border-gray-200" id="AboutUs">
-          <h3 className="text-lg font-semibold text-gray-900 mb-3">Team Members</h3>
+          <h3 className="text-lg font-bold text-gray-900 mb-3">Team Members</h3>
           <ul className="list-disc pl-6 text-gray-700 space-y-1">
             <li>Bugaoan</li>
             <li>Buizon</li>
