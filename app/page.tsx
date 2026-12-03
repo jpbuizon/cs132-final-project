@@ -39,6 +39,11 @@ export default function PortfolioPage() {
           </div>
 
           <div className="group flex flex-col w-fit">
+            <Link href="#ml" className="hover:text-highlight/[80%] transition-basic">Clustering</Link>
+            <div className="h-[1px] w-0 transition-basic group-hover:w-full group-hover:bg-highlight/[80%] bg-foreground" />
+          </div>
+
+          <div className="group flex flex-col w-fit">
             <Link href="#aboutus" className="hover:text-highlight/[80%] transition-basic">About Us</Link>
             <div className="h-[1px] w-0 transition-basic group-hover:w-full group-hover:bg-highlight/[80%] bg-foreground" />
           </div>
@@ -604,6 +609,66 @@ export default function PortfolioPage() {
         </p>
       </section>
 
+
+      {/* Recomm Section */}
+      <section className="relative mb-12 px-4 md:px-12 py-4">
+        <div className="absolute -top-[72px]" id="recomm" />
+        <h2 className="text-4xl font-black mb-4 border-b-1 border-border pb-2">
+          Limitations & Recommendations
+        </h2>
+        <p className="">
+          This project was conducted using <span className="text-blue">publicly available data</span> provided by the Philippine Statistics Authority (PSA)'s website. The data had a lot of <span className="text-orange">null values</span> which forced us to use the "high-level" aggregate commodity groups and geographic regions.
+          Given more time and resources, we would have liked to explore a more complete dataset with "finer" / more specific commodity groups and geolocations. It would have been interesting to fully get into the specifics of which item prices fluctuate over time and in which
+          specific geolocations within a region. Towards the end of the project, we also looked into the <span className="text-highlight">historical events</span> that caused the peaks and lows of the CPI percent change. Given more data we would have liked to see how different types of events (e.g. meteorological, political, etc.) affect
+          the CPI percent change and maybe even conducted a correlation analysis on this.
+        </p>
+      </section>
+
+
+      {/* Clustering */}
+      <section className="relative mb-12 px-4 md:px-12 py-4">
+        <div className="absolute -top-[72px]" id="ml" />
+        <h2 className="text-4xl font-black mb-4 border-b-1 border-border pb-2">
+          K-Means Clustering
+        </h2>
+
+        <p className="mb-6">
+          As an additional exercise, we made a small <span className="text-blue">K-means Clustering model</span> to cluster commodity groups by 4 features: The commodity group's overall median, its standard deviation, its max spike (high or low), and its seasonality strength. The seasonality strength is simply the standard deviation of per month median for the specific commodity.
+          In simpler terms, we took the median value of January, February, etc. for one commodity group and took the standard deviation to see how much that commodity deviated over the year. The higher the standard deviation, the more likely the commodity's price would consistently fluctuate over any one year.
+        </p>
+
+        <div className="w-full relative h-[450px]">
+          <Image
+            src="/cs132-final-project/clustering-eval.png"
+            alt="Line chart showing monthly inflation velocity across regions"
+            fill
+            objectFit="contain"
+          />
+        </div>
+
+        <p className="mb-6">
+          Using the elbow method, silhouette score, and gap statistic, we determined that <span className="text-orange">K = 2 clusters</span> would be optimal for the 13 commodity groups.
+          Despite this, we decided to go with 3 clusters for the final graphic to better separate the <span className="text-highlight">exteremly volatile</span> commodity group, <i>Transportation</i>, from the rest of the groups.
+        </p>
+
+
+        <div className="w-full relative h-[450px]">
+          <Image
+            src="/cs132-final-project/clustering.png"
+            alt="Line chart showing monthly inflation velocity across regions"
+            fill
+            objectFit="contain"
+          />
+        </div>
+
+
+        <p className="">
+          We used <span className="text-blue">Principal Component Analysis (PCA) visualization</span> to project the clusters onto 2 dimensions. Group 0 represents the more stable commodity groups whose CPI percent change is not as volatile as group 1. Group 1 represents the higher volatility commodities such as Food and Beverages (both non-alcoholic and alcoholic). As seen above, the Transportation commodity group is leagues above the other high volatility commodity groups which is why we decided on 3 clusters instead of 2.
+          Having 3 clusters better represents the sheer volatility of the Transportation commodity group.
+        </p>
+
+
+      </section>
       {/* About Us Section */}
       <section className="relative mb-12 px-4 md:px-12 py-4">
         <div className="absolute -top-[72px]" id="aboutus" />
