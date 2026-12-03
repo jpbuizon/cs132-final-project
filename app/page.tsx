@@ -39,7 +39,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="group flex flex-col w-fit">
-            <Link href="#AboutUs" className="hover:text-highlight/[80%] transition-basic">About Us</Link>
+            <Link href="#aboutus" className="hover:text-highlight/[80%] transition-basic">About Us</Link>
             <div className="h-[1px] w-0 transition-basic group-hover:w-full group-hover:bg-highlight/[80%] bg-foreground" />
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function PortfolioPage() {
         </p>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
           <div className="bg-blue/[2%] p-6 rounded-xl border border-blue flex flex-col gap-2 pt-4 items-center h-full"><span className="text-blue">RQ 1</span>Which Philippine regions have significantly different CPI percent change (e.g. highest and lowest)?</div>
-          <div className="bg-yellow/[2%] p-6 rounded-xl border border-yellow flex flex-col gap-2 pt-4 items-center h-full"><span className="text-yellow">RQ 2</span>Which commodity groups have significantly differing CPI percent change (e.g. highest and lowest)?</div>
+          <div className="bg-yellow/[2%] p-6 rounded-xl border border-yellow flex flex-col gap-2 pt-4 items-center h-full"><span className="text-yellow">RQ 2</span>Which commodity groups have significantly differing CPI percent change across Philippine regions (e.g. highest and lowest)?</div>
           <div className="bg-orange/[2%] p-6 rounded-xl border border-orange flex flex-col gap-2 pt-4 items-center h-full"><span className="text-orange">RQ 3</span>Are there recurring seasonal patterns of prices of particular commodity groups?</div>
           <div className="bg-highlight/[2%] p-6 rounded-xl border border-highlight flex flex-col gap-2 pt-4 items-center h-full"><span className="text-highlight">RQ 4</span>Which time periods have significantly different CPI percent change (e.g. highest and lowest)?</div>
         </div>
@@ -123,7 +123,7 @@ export default function PortfolioPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
           <div className="bg-blue/[2%] p-6 rounded-xl border border-blue flex flex-col gap-2 pt-4 items-center h-full"><span className="text-blue">RO 1</span>Determine if geographic location is a significant factor for CPI percent change (if so, classify regions).</div>
-          <div className="bg-yellow/[2%] p-6 rounded-xl border border-yellow flex flex-col gap-2 pt-4 items-center h-full"><span className="text-yellow">RO 2</span>Determine if commodity groups have significantly different CPI percent change (if so, classify commodity groups).</div>
+          <div className="bg-yellow/[2%] p-6 rounded-xl border border-yellow flex flex-col gap-2 pt-4 items-center h-full"><span className="text-yellow">RO 2</span>Determine if commodity groups have significantly different CPI percent change across Philippine regions (if so, classify commodity groups).</div>
           <div className="bg-orange/[2%] p-6 rounded-xl border border-orange flex flex-col gap-2 pt-4 items-center h-full"><span className="text-orange">RO 3</span>Determine if there are recurring seasonal patterns in the prices of certain commodity groups.</div>
           <div className="bg-highlight/[2%] p-6 rounded-xl border border-highlight flex flex-col gap-2 pt-4 items-center h-full"><span className="text-highlight">RO 4</span>Pinpoint the specific time periods corresponding to the fastest and slowest CPI percent change.</div>
         </div>
@@ -165,7 +165,7 @@ export default function PortfolioPage() {
       <section className="relative mb-12 px-4 md:px-12 py-4">
         <div className="absolute -top-[72px]" id="data" />
         <h2 className="text-4xl font-black mb-4 border-b-1 border-border pb-2">
-          Data Collection Process
+          Data Collection & Pre-Processing
         </h2>
 
         <h3 className="text-xl font-bold mt-4 mb-2">Dataset Description</h3>
@@ -280,16 +280,36 @@ export default function PortfolioPage() {
 
         <p className="mb-3">In this section, data visualizations were created for each research question using the preprocessed dataset. These visualizations helped in our explanation of our results in the Hypotheses Testing section.</p>
 
+
+        {/* Nutshell Plot */}
+        <div className="mb-12">
+          <h3 className="text-xl font-bold mb-4 ">
+            Nutshell Plot: Inflation Velocity per Region Over Time
+          </h3>
+          <p className="mb-3">The nutshell plot encompasses our findings in one graph. Given the time-series and multi-regional data, we decided to use an annotated line graph wherein each line is a Philippine region and the highlighted line is the National baseline.
+            Peaks were annotated with the events that occurred during those periods to show how these events affected the CPI rates in these regions.
+          </p>
+
+          <div className="w-full relative h-[600px]">
+            <Image
+              src="/cs132-final-project/nutshell-plot-updated.png"
+              alt="Line chart showing monthly inflation velocity across regions"
+              fill
+              objectFit="contain"
+            />
+          </div>
+          <p className="text-sm mt-3 text-center">
+            CPI % Change over time across multiple regions with annotated peaks.
+          </p>
+        </div>
+
         {/* Research Question 1 */}
-        <div className="mb-10">
+        <div className="mb-10 p-4 bg-blue/[10%]">
           <h3 className="text-xl font-bold mb-4 ">
             RQ1: Which Philippine regions have the highest and lowest rates of change in CPI?
           </h3>
-          <div className="flex flex-row w-full gap-6">
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm mb-6">
-              <h4 className="text-lg font-medium mb-2 text-center ">
-                Monthly Inflation Velocity (CPI % Change) - Selected Individual Regions (2018-2026)
-              </h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 w-full gap-6">
+            <div className="flex flex-col ">
               <div className="w-full relative h-[300px]">
                 <Image
                   src="/cs132-final-project/rq1-line-chart.jpg"
@@ -298,16 +318,12 @@ export default function PortfolioPage() {
                   objectFit="contain"
                 />
               </div>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Figure 1: Time-series analysis of month-over-month CPI percentage changes across administrative regions.
+              <p className="text-sm">
+                Regions' CPI % change follow similar peaks and dips over time.
               </p>
             </div>
 
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h4 className="text-lg font-medium mb-2 text-center ">
-                Top 5 Highest and Lowest Regions by Average MoM Inflation Velocity
-              </h4>
-
+            <div className="flex flex-col">
               <div className="w-full relative h-[300px]">
                 <Image
                   src="/cs132-final-project/rq1-bar-chart.jpg"
@@ -316,26 +332,21 @@ export default function PortfolioPage() {
                   objectFit="contain"
                 />
               </div>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Figure 2: A horizontal bar chart highlighting the geographic areas with the most and least volatile average inflation velocities.
+              <p className="text-sm">
+                Top 5 highest and lowest regions have similar month-over-month (MoM) inflation velocities.
               </p>
             </div>
           </div>
         </div>
 
         {/* Research Question 2 */}
-        <div className="mb-10 mt-10">
+        <div className="mb-10 p-4 bg-yellow/[10%]">
           <h3 className="text-xl font-bold mb-4 ">
             RQ2: Which specific commodities have significantly differing CPI rates of change across Philippine regions?
           </h3>
-          <div className="max-w-[800px]">
-
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h4 className="text-lg font-medium mb-2 text-center ">
-                Regional Inflation Drivers: Average MoM Velocity by Major Commodity Group
-              </h4>
-
-              <div className="w-full relative h-[300px]">
+          <div className="max-w-[800px] mx-auto">
+            <div className="">
+              <div className="w-full relative h-[500px]">
                 <Image
                   src="/cs132-final-project/rq2-heatmap-drivers.jpg"
                   alt="Line chart showing monthly inflation velocity across regions"
@@ -343,26 +354,21 @@ export default function PortfolioPage() {
                   objectFit="contain"
                 />
               </div>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Figure 3: Heatmap illustrating which commodity groups (e.g., Food, Transport) act as the primary drivers of month-over-month inflation within specific regions.
+              <p className="text-sm">
+                Heatmap illustrates how some commodity groups (e.g., Food, Transport) act as the primary drivers of month-over-month inflation within specific regions.
               </p>
             </div>
           </div>
         </div>
 
         {/* Research Question 3 */}
-        <div className="mb-10 mt-10">
+        <div className="mb-10 p-4 bg-orange/[10%]">
           <h3 className="text-xl font-bold mb-4 ">
             RQ3: Are there recurring seasonal patterns of prices of particular commodity groups?
           </h3>
 
           <div className="grid grid-cols-2 gap-6">
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h4 className="text-lg font-medium mb-2 text-center ">
-                Seasonality Heatmap: Average Monthly Inflation Velocity by Commodity Group
-              </h4>
-
-
+            <div className="flex flex-col gap-3">
               <div className="w-full relative h-[300px]">
                 <Image
                   src="/cs132-final-project/rq3-heatmap-seasonality.jpg"
@@ -371,17 +377,12 @@ export default function PortfolioPage() {
                   objectFit="contain"
                 />
               </div>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Figure 4: Average MoM % change organized by calendar month to identify recurring seasonal price spikes across different commodity groups.
+              <p className="text-sm">
+                Average MoM % change organized by calendar month to identify recurring seasonal price spikes across different commodity groups. Using the average is not outlier-resistant.
               </p>
             </div>
 
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h4 className="text-lg font-medium mb-2 text-center ">
-                Outlier-Resistant Seasonality Heatmap (Ordered by Seasonality Strength)
-              </h4>
-
-
+            <div className="flex flex-col gap-3">
               <div className="w-full relative h-[300px]">
                 <Image
                   src="/cs132-final-project/rq3-heatmap-seasonality-outlier.jpg"
@@ -390,63 +391,30 @@ export default function PortfolioPage() {
                   objectFit="contain"
                 />
               </div>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Figure 5: A median-based seasonality heatmap that mitigates the effect of extreme outliers, sorted vertically from most seasonal to least seasonal commodity groups.
+              <p className="text-sm">
+                A median-based seasonality heatmap that mitigates the effect of extreme outliers, sorted vertically from most seasonal to least seasonal commodity groups. Using median makes this resistant to outlier time periods.
               </p>
             </div>
           </div>
         </div>
 
         {/* Research Question 4 */}
-        <div className="mb-10 mt-10">
+        <div className="mb-10 p-4 bg-highlight/[10%]">
           <h3 className="text-xl font-bold mb-4 ">
             RQ4: Which time periods have the lowest and highest rates of change in CPI?
           </h3>
 
-          <div className="grid grid-cols-1 gap-6">
-
-
-            <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-              <h4 className="text-lg font-medium mb-2 text-center ">
-                Inflation Velocity Extremes (Lowest and Highest 5 MoM Changes)
-              </h4>
-
-              <div className="w-full relative h-[600px]">
-                <Image
-                  src="/cs132-final-project/rq4-extremes-bar-chart.jpg"
-                  alt="Line chart showing monthly inflation velocity across regions"
-                  fill
-                  objectFit="contain"
-                />
-              </div>
-              <p className="text-sm text-gray-500 mt-3 text-center">
-                Figure 7: Dual bar charts isolating the specific time periods (months/years) that recorded the highest and lowest inflation spikes, split between the national aggregate and global dataset extremes.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Nutshell Plot */}
-        <div className="mb-12">
-          <h3 className="text-xl font-bold mb-4 ">
-            Nutshell Plot: Overall Distribution of Inflation Velocity
-          </h3>
-
-          <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-            <h4 className="text-lg font-medium mb-2 text-center ">
-              Normality Test & Distribution overview
-            </h4>
-
-            <div className="w-full relative h-[600px]">
+          <div className="">
+            <div className="w-full relative h-[450px]">
               <Image
-                src="/cs132-final-project/nutshell-plot-updated.png"
+                src="/cs132-final-project/rq4-extremes-bar-chart.jpg"
                 alt="Line chart showing monthly inflation velocity across regions"
                 fill
                 objectFit="contain"
               />
             </div>
-            <p className="text-sm text-gray-500 mt-3 text-center">
-              Figure 1 (Nutshell Plot): CPI % Change over time across multiple regions with annotated peak rates.
+            <p className="text-sm">
+              The highest and lowest months of CPI % change have drastically different velocities, illustrating that there may be a signficant temporal difference in CPI % change. The right bar chart shows the highest and lowest commodities and which time periods these occurred in. Transport seems to have the highest variance since it populates both the lowest and highest CPI-rate time periods.
             </p>
           </div>
         </div>
@@ -460,66 +428,53 @@ export default function PortfolioPage() {
         <h2 className="text-4xl font-black mb-4 border-b-1 border-border pb-2">
           Hypotheses Testing
         </h2>
+        <h3 className="text-xl font-bold mt-4 mb-2">Normality Testing</h3>
+
+        <div className="w-full relative h-[450px]">
+          <Image
+            src="/cs132-final-project/normality.png"
+            alt="Line chart showing monthly inflation velocity across regions"
+            fill
+            objectFit="contain"
+          />
+        </div>
         <p className="mb-6 ">
-          Due to the non-normal distribution of our inflation velocity data, we utilized the Kruskal-Wallis H-test (a non-parametric equivalent to ANOVA) across all hypotheses to determine statistical significance at an alpha level of 0.05.
+          Before we conducted our hypotheses testing, we first tested for our dataset's normality with the D'Agostino's K-squared test. The result (<i className="text-orange">K-squared: 64311.2593, P-value: 0.0</i>) of the test showed that the dataset was not normally distributed which meant we could not use parametric hypotheses testing.
+        </p>
+
+
+        <p className="mb-6 ">
+          The non-parametric test we used was the Kruskal-Wallis H-test (a non-parametric equivalent to ANOVA) across all hypotheses to determine statistical significance at an alpha level of 0.05.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
           {/* Hypothesis 1 */}
-          <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-sm flex flex-col">
-            <h3 className="text-lg font-bold  mb-3">Hypothesis 1: Regional Variation</h3>
+          <div className="bg-blue/[5%] p-5 rounded-xl border border-blue flex flex-col">
+            <h3 className="text-lg font-bold  mb-3 text-blue">Hypothesis 1: Regional Difference</h3>
             <div className="text-sm  space-y-2 mb-4">
               <p><strong>H₀:</strong> There is no difference between the CPI rates of change across different Philippine regions.</p>
               <p><strong>H₁:</strong> There are significant differences in the CPI rates of change across different Philippine regions.</p>
             </div>
-            <div className="bg-gray-50 p-3 rounded text-sm font-mono text-gray-800 flex-grow">
+            <div className="">
               <p>Test: Kruskal-Wallis H-test</p>
               <p>H-Statistic: 3.8930</p>
-              <p>P-Value: 0.99991380</p>
+              <p>P-Value: 0.99991380 <span className="text-red-500"> &gt; 0.05</span></p>
             </div>
             <div className="mt-4 p-3 bg-red-50 border-l-4 border-red-500 text-red-700 font-medium text-sm">
-              Verdict: Fail to reject H₀. No significant difference across regions.
+              Fail to reject H₀. No significant difference across regions.
             </div>
           </div>
 
           {/* Hypothesis 2 */}
-          <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-sm flex flex-col">
-            <h3 className="text-lg font-bold  mb-3">Hypothesis 2: Temporal Variation</h3>
-            <div className="text-sm  space-y-2 mb-4">
-              <p><strong>H₀:</strong> There are no time periods of significantly different rates of change for CPI.</p>
-              <p><strong>H₁:</strong> There are time periods of significantly different rates of change for CPI.</p>
-            </div>
-            <div className="bg-gray-50 p-3 rounded text-sm font-mono text-gray-800 flex-grow">
-              <p>Test: Kruskal-Wallis H-test (Grouped by Year)</p>
-              <p>H-Statistic: 194.1263</p>
-              <p>P-Value: 1.102e-37</p>
-            </div>
-            <div className="mt-4 p-3 bg-green-50 border-l-4 border-green-500 text-green-700 font-medium text-sm">
-              Verdict: Reject H₀. There are time periods with significantly different rates of change.
-            </div>
-            {/* Dunn's Test Results for H2 */}
-            <div className="mt-4 p-3 bg-purple-50 border border-purple-200 rounded text-sm text-purple-900">
-              <p className="font-bold mb-2">Post-Hoc Analysis (Dunn's Test w/ Holm-Bonferroni correction):</p>
-              <p className="text-xs mb-1">Significant temporal differences (adj. p &lt; 0.05) include:</p>
-              <ul className="list-disc pl-5 text-xs space-y-1">
-                <li><strong>2022</strong> vs. All other years (2018-2021, 2023-2026) (adj. p &le; 0.0001)</li>
-                <li><strong>2018</strong> vs. 2019, 2020, 2021, 2023, 2024, 2025 (adj. p &lt; 0.02)</li>
-                <li><strong>2026</strong> vs. 2019, 2020, 2024, 2025 (adj. p &lt; 0.02)</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Hypothesis 3 */}
-          <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-sm flex flex-col">
-            <h3 className="text-lg font-bold  mb-3">Hypothesis 3: Commodity Differences</h3>
+          <div className="bg-yellow/[5%] p-5 rounded-xl border border-yellow flex flex-col">
+            <h3 className="text-lg font-bold  mb-3 text-yellow">Hypothesis 3: Commodity Differences</h3>
             <div className="text-sm  space-y-2 mb-4">
               <p><strong>H₀:</strong> There is no difference in commodity group CPI rates of change across Philippine Regions.</p>
               <p><strong>H₁:</strong> There are significant differences in commodity group CPI rates of change across Philippine Regions.</p>
             </div>
-            <div className="bg-gray-50 p-3 rounded text-sm font-mono text-gray-800 flex-grow">
-              <p>Test: Kruskal-Wallis H-test (Top 10 Volatile Commodities)</p>
-              <p className="mt-1">Significant Variations Found In:</p>
+            <div className="">
+              <p>Test: Kruskal-Wallis H-test per commodity group</p>
+              <p className="mt-1">Significant (<span className="text-green-500">&lt; 0.05</span>) Variations Found In:</p>
               <ul className="list-disc pl-5 mt-1 text-xs">
                 <li>Restaurants & Accommodation (p = 1.13e-17)</li>
                 <li>Recreation, Sport & Culture (p = 1.65e-16)</li>
@@ -529,41 +484,34 @@ export default function PortfolioPage() {
               </ul>
             </div>
             <div className="mt-4 p-3 bg-green-50 border-l-4 border-green-500 text-green-700 font-medium text-sm">
-              Verdict: Reject H₀. There are significant differences in commodity group CPI rates of change across Philippine Regions.
+              Reject H₀. There are significant differences in commodity group CPI rates of change across Philippine Regions.
             </div>
             {/* Dunn's Test Results for H3 */}
-            <div className="mt-4 p-3 bg-purple-50 border border-purple-200 rounded text-sm text-purple-900">
+            <div className="mt-4 p-3 bg-highlight/[5%] border border-highlight rounded text-sm">
               <p className="font-bold mb-2">Post-Hoc Analysis (Dunn's Test w/ Holm-Bonferroni correction):</p>
-              <p className="text-xs mb-1">Pairwise regional differences by commodity group:</p>
+              <p className="text-xs mb-1">Commodity groups per region with statistically significant pairwise (commodity + region X commodity + region) differences:</p>
               <ul className="list-disc pl-5 text-xs space-y-1">
-                <li><strong>01 - Food and Non-Alcoholic Beverages:</strong> 0 statistically significant pairwise regional differences found.</li>
-                <li><strong>02 - Alcoholic Beverages and Tobacco:</strong> Found 8 statistically significant pairwise regional differences.</li>
-                <li><strong>03 - Clothing and Footwear:</strong> Found 34 statistically significant pairwise regional differences.</li>
-                <li><strong>04 - Housing, Water, Electricity, Gas, and Other Fuels:</strong> 0 statistically significant pairwise regional differences found.</li>
-                <li><strong>05 - Furnishings, Household Equipment and Routine Household Maintenance:</strong> Found 9 statistically significant pairwise regional differences.</li>
-                <li><strong>06 - Health:</strong> Found 13 statistically significant pairwise regional differences.</li>
-                <li><strong>07 - Transport:</strong> 0 statistically significant pairwise regional differences found.</li>
-                <li><strong>08 - Information and Communication:</strong> 0 statistically significant pairwise regional differences found.</li>
-                <li><strong>09 - Recreation, Sport and Culture:</strong> Found 29 statistically significant pairwise regional differences.</li>
-                <li><strong>10 - Education Services:</strong> 0 statistically significant pairwise regional differences found.</li>
-                <li><strong>11 - Restaurants and Accommodation Services:</strong> Found 32 statistically significant pairwise regional differences.</li>
-                <li><strong>12 - Financial Services:</strong> 0 statistically significant pairwise regional differences found.</li>
-                <li><strong>13 - Personal Care, and Miscellaneous Goods and Services:</strong> Found 14 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">02 - Alcoholic Beverages and Tobacco:</strong> Found 8 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">03 - Clothing and Footwear:</strong> Found 34 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">05 - Furnishings, Household Equipment and Routine Household Maintenance:</strong> Found 9 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">06 - Health:</strong> Found 13 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">09 - Recreation, Sport and Culture:</strong> Found 29 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">11 - Restaurants and Accommodation Services:</strong> Found 32 statistically significant pairwise regional differences.</li>
+                <li><strong className="text-highlight">13 - Personal Care, and Miscellaneous Goods and Services:</strong> Found 14 statistically significant pairwise regional differences.</li>
               </ul>
             </div>
           </div>
 
-          {/* Hypothesis 4 */}
-          <div className="bg-white p-5 rounded-lg border border-gray-200 shadow-sm flex flex-col">
-            <h3 className="text-lg font-bold  mb-3">Hypothesis 4: Seasonality</h3>
+          {/* Hypothesis 3 */}
+          <div className="bg-orange/[5%] p-5 rounded-lg border border-orange flex flex-col">
+            <h3 className="text-lg font-bold  mb-3 text-orange">Hypothesis 4: Seasonality</h3>
             <div className="text-sm  space-y-2 mb-4">
               <p><strong>H₀:</strong> There are no recurring seasonal patterns in commodity group CPI prices across Philippine Regions.</p>
               <p><strong>H₁:</strong> There are recurring seasonal patterns in commodity group CPI prices across Philippine Regions.</p>
             </div>
-            <div className="bg-gray-50 p-3 rounded text-sm font-mono text-gray-800 flex-grow">
-              <p>Test: Kruskal-Wallis per Commodity Group</p>
-              <p>Correction: Benjamini-Hochberg (FDR)</p>
-              <p className="mt-1">Seasonally Significant Commodities:</p>
+            <div className="">
+              <p>Test: Kruskal-Wallis per commodity group</p>
+              <p className="mt-1">Seasonally Significant (<span className="text-green-500">&lt; 0.05</span>) Commodities:</p>
               <ul className="list-disc pl-5 mt-1 text-xs">
                 <li>Food & Non-Alcoholic Beverages (adj. p = 0.0014)</li>
                 <li>Education Services (adj. p = 0.0014)</li>
@@ -572,16 +520,15 @@ export default function PortfolioPage() {
               </ul>
             </div>
             <div className="mt-4 p-3 bg-green-50 border-l-4 border-green-500 text-green-700 font-medium text-sm">
-              Verdict: Partial Reject H₀. Significant recurring seasonal patterns exist, but only within specific commodity groups.
+              Reject H₀. Significant recurring seasonal patterns exist within specific commodity groups.
             </div>
-            {/* Dunn's Test Results for H4 */}
-            <div className="mt-4 p-3 bg-purple-50 border border-purple-200 rounded text-sm text-purple-900 max-h-64 overflow-y-auto">
+            <div className="mt-4 p-3 bg-highlight/[5%] border border-highlight rounded text-sm">
               <p className="font-bold mb-2">Post-Hoc Analysis (Dunn's Test w/ Holm-Bonferroni correction):</p>
               <p className="text-xs mb-2">Significant monthly pairwise differences for seasonal commodities:</p>
               <ul className="list-disc pl-5 text-xs space-y-3">
                 <li>
                   <strong>01 - Food & Non-Alcoholic Beverages:</strong> 4 significant monthly seasonal transitions found.
-                  <ul className="list-[circle] pl-5 mt-1 space-y-1 text-purple-800">
+                  <ul className="list-[circle] pl-5 mt-1 space-y-1 text-highlight">
                     <li>January vs. February (adj. p = 0.0021)</li>
                     <li>January vs. March (adj. p = 0.0027)</li>
                     <li>February vs. December (adj. p = 0.0348)</li>
@@ -590,20 +537,48 @@ export default function PortfolioPage() {
                 </li>
                 <li>
                   <strong>06 - Health:</strong> 2 significant monthly seasonal transitions found.
-                  <ul className="list-[circle] pl-5 mt-1 space-y-1 text-purple-800">
+                  <ul className="list-[circle] pl-5 mt-1 space-y-1 text-highlight">
                     <li>January vs. October (adj. p = 0.0208)</li>
                     <li>July vs. October (adj. p = 0.0047)</li>
                   </ul>
                 </li>
                 <li>
                   <strong>09 - Recreation, Sport and Culture:</strong> 1 significant monthly seasonal transition found.
-                  <ul className="list-[circle] pl-5 mt-1 space-y-1 text-purple-800">
+                  <ul className="list-[circle] pl-5 mt-1 space-y-1 text-highlight">
                     <li>February vs. March (adj. p = 0.0070)</li>
                   </ul>
                 </li>
                 <li>
-                  <strong>10 - Education Services:</strong> 0 statistically significant monthly seasonal transitions found post-hoc (all adj. p &gt; 0.05).
+                  <strong>10 - Education Services:</strong> <span className="text-highlight">0 statistically significant</span> monthly seasonal transitions found post-hoc (all adj. p &gt; 0.05).
                 </li>
+              </ul>
+            </div>
+          </div>
+
+
+          {/* Hypothesis 4 */}
+          <div className="bg-highlight/[5%] p-5 rounded-xl border border-highlight flex flex-col">
+            <h3 className="text-lg font-bold  mb-3 text-highlight">Hypothesis 4: Temporal Difference</h3>
+            <div className="text-sm  space-y-2 mb-4">
+              <p><strong>H₀:</strong> There are no time periods of significantly different rates of change for CPI.</p>
+              <p><strong>H₁:</strong> There are time periods of significantly different rates of change for CPI.</p>
+            </div>
+            <div className="">
+              <p>Test: Kruskal-Wallis H-test (Grouped by Year)</p>
+              <p>H-Statistic: 194.1263</p>
+              <p>P-Value: 1.102e-37 <span className="text-green-500"> &lt; 0.05</span></p>
+            </div>
+            <div className="mt-4 p-3 bg-green-50 border-l-4 border-green-500 text-green-700 font-medium text-sm">
+              Reject H₀. There are time periods with significantly different rates of change.
+            </div>
+            {/* Dunn's Test Results for H2 */}
+            <div className="mt-4 p-3 bg-highlight/[5%] border border-highlight rounded text-sm">
+              <p className="font-bold mb-2">Post-Hoc Analysis (Dunn's Test w/ Holm-Bonferroni correction):</p>
+              <p className="text-xs mb-1">Significant temporal differences (adj. p &lt; 0.05) include:</p>
+              <ul className="list-disc pl-5 text-xs space-y-1">
+                <li><strong className="text-highlight">2022</strong> vs. All other years (2018-2021, 2023-2026) (adj. p &le; 0.0001)</li>
+                <li><strong className="text-highlight">2018</strong> vs. 2019, 2020, 2021, 2023, 2024, 2025 (adj. p &lt; 0.02)</li>
+                <li><strong className="text-highlight">2026</strong> vs. 2019, 2020, 2024, 2025 (adj. p &lt; 0.02)</li>
               </ul>
             </div>
           </div>
@@ -616,27 +591,68 @@ export default function PortfolioPage() {
         <h2 className="text-4xl font-black mb-4 border-b-1 border-border pb-2">
           Results & Discussion
         </h2>
-        <p>Discussion of results! To be done for final submission. Based off of the EDA and hypotheses testing.</p>
+        <p className="mb-6">
+          As per the results of our hypotheses testing, we found that the CPI percent change has <span className="text-blue">no significant difference across Philippine regions</span>, but does have <span className="text-highlight">significant differences across time periods</span>.
+          The specific years that were highlighted were 2018 (likely due to Typhoon Ompong affecting southern regions), 2022 (likely due to Super Typhoon Odette), and 2026 (likely due to Iran war gas hikes and El Niño alerts).
+          The lack of geographic difference is likely due to the fact that when major events happen in the Philippines, they happen on a national scale such as with natural disasters. This generally affects all the regions. There are, however, regions with some outliers but these regions do not have enough of a difference over the years in their overall trends to be statistically significant.
+          An example of this is MIMAROPA whose peak is in late 2018, likely due to Typhoon Ompong which hit that region particularly hard.
+        </p>
+
+        <p>
+          In terms of commodity groups, we found that <span className="text-yellow">there is a significant difference in the CPI percent change of commodity groups across different Philippine regions</span>, and <span className="text-orange">the CPI percent change for three of the commodity groups have some seasonal property</span>.
+          These three commodity groups are: 1&#41; Food & Non-Alcoholic Beverages, 2&#41; Health, and 3&#41; Recreation, Sport and Culture. Education was initially found to fail to reject the null hypothesis meaning it could possibly have some seasonal trends, but after the Dunn's Test we found that it had no "seasonal transitions" or in simpler terms it had no significant seasonality across multiple years.
+        </p>
       </section>
 
       {/* About Us Section */}
-      <section className="mb-12">
-        <h2 className="text-4xl font-black mb-4 border-b-2 border-gray-200 pb-2">
+      <section className="relative mb-12 px-4 md:px-12 py-4">
+        <div className="absolute -top-[72px]" id="aboutus" />
+        <h2 className="text-4xl font-black mb-4 border-b-1 border-border pb-2">
           About Us
         </h2>
-        <p className="mb-4 text-gray-700">
+
+        <div className="flex flex-row items-center gap-8 my-12">
+          <div className="flex flex-col gap-2 items-center">
+            <div className="relative aspect-square w-[88px] rounded-full overflow-clip">
+              <Image fill objectFit="cover" alt="JRBuizon" src="/cs132-final-project/pabbie.jpg" />
+            </div>
+
+            <span>Jeremiah Ryan Buizon</span>
+
+          </div>
+
+          <div className="flex flex-col gap-2 items-center">
+            <div className="relative aspect-square w-[88px] rounded-full overflow-clip">
+              <Image fill objectFit="cover" alt="JRBuizon" src="/cs132-final-project/psa.png" />
+            </div>
+
+            <span>Antonio Magpantay</span>
+
+          </div>
+
+          <div className="flex flex-col gap-2 items-center">
+            <div className="relative aspect-square w-[88px] rounded-full overflow-clip">
+              <Image fill objectFit="cover" alt="JRBuizon" src="/cs132-final-project/psa.png" />
+            </div>
+
+            <span>Jephthah Calinawan</span>
+
+          </div>
+
+          <div className="flex flex-col gap-2 items-center">
+            <div className="relative aspect-square w-[88px] rounded-full overflow-clip">
+              <Image fill objectFit="cover" alt="JRBuizon" src="/cs132-final-project/psa.png" />
+            </div>
+
+            <span>Cj Bugaoan</span>
+
+          </div>
+
+        </div>
+        <p className="mb-4">
           We are <strong>Group Cornetto</strong>, a team of Computer Science students at the University of the Philippines Diliman collaborating on our CS 132 project, <em>Saan Aabot 20 PHP Mo? Regional CPI Analysis from 2018 to 1st Quarter 2026</em>, aligned with UN SDG 8: Decent Work and Economic Growth.
         </p>
 
-        <div className="bg-gray-50 p-5 rounded-lg border border-gray-200" id="AboutUs">
-          <h3 className="text-lg font-bold text-gray-900 mb-3">Team Members</h3>
-          <ul className="list-disc pl-6 text-gray-700 space-y-1">
-            <li>Bugaoan</li>
-            <li>Buizon</li>
-            <li>Calinawan</li>
-            <li>Magpantay</li>
-          </ul>
-        </div>
       </section>
 
     </main>
