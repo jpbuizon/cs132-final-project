@@ -2,9 +2,12 @@
 
 :root {
   --foreground: #fff7f0;
-  --background: #001a10;
-  --border: #003621;
-  --highlight: #00f596;
+  --background: #1b181c;
+  --border: #785ef0;
+  --highlight: #dc267f;
+  --yellow: #ffb000;
+  --blue: #648fff;
+  --orange: #fe6100;
 }
 
 @theme inline {
@@ -12,6 +15,9 @@
   --color-foreground: var(--foreground);
   --color-border: var(--border);
   --color-highlight: var(--highlight);
+  --color-yellow: var(--yellow);
+  --color-blue: var(--blue);
+  --color-orange: var(--orange);
   --font-sans: var(--font-poppins);
   --font-mono: var(--font-montserrat);
 }
