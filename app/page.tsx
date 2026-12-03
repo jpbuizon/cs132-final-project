@@ -623,7 +623,7 @@ export default function PortfolioPage() {
 
           <div className="flex flex-col gap-2 items-center">
             <div className="relative aspect-square w-[88px] rounded-full overflow-clip">
-              <Image fill objectFit="cover" alt="JRBuizon" src="/cs132-final-project/psa.png" />
+              <Image fill objectFit="cover" alt="JRBuizon" src="/cs132-final-project/Antonio.jpg" />
             </div>
 
             <span>Antonio Magpantay</span>
